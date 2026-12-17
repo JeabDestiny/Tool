@@ -20,7 +20,7 @@ The page automatically uses `long.jpeg` when the viewport is wider than 760px an
 ## Current tools
 1. AA Damage Calculator
 2. Money Calculator (earnings mode and time-to-target mode)
-3. Percentage Calculator (increase percentage and reverse the increase)
+3. Percentage Calculator (full numeric input/output; no K/M/B suffixes)
 4. Reserved for a future tool
 
 All calculator inputs start at `0`. The existing AA and Money tool IDs and calculations are kept separate from the new Percentage Calculator.

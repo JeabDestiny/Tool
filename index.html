@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>n2xxn__ | Roblox Universal Calculator</title>
 <style>
-:root{color-scheme:dark;--bg:#0d1019;--panel:#171d2b;--text:#f4f6fb;--muted:#9da9bf;--line:#303b52;--purple:#aa98ff;--green:#8fe0b2}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;background:linear-gradient(135deg,rgba(9,12,22,.80),rgba(9,12,22,.72)),url("long.jpeg") center center/cover fixed no-repeat,var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}header{max-width:1400px;margin:0 auto 22px}h1{font-size:clamp(25px,4vw,36px);margin:0}header p,.sub{color:var(--muted);margin:4px 0 0}.tag,.pill{border:1px solid #3d6958;background:#17382e;color:#a7e8c2;border-radius:999px;padding:4px 10px;font-size:11px}.dashboard{max-width:1400px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.panel{background:linear-gradient(145deg,#1b2233,#131927);border:1px solid var(--line);border-radius:19px;padding:22px;min-width:0;box-shadow:0 16px 40px #0003}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px}.head h2{font-size:21px;margin:0}.aa h2{color:#c6b8ff}.money h2{color:var(--green)}.field{margin-bottom:15px}label{display:block;color:#bdc7d8;font-size:13px;margin-bottom:6px}input,select{width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--line);background:#0e1421;color:var(--text);font:inherit;font-size:17px;outline:none}input:focus,select:focus{border-color:var(--purple)}.hint,.formula{color:var(--muted);font-size:11px;margin-top:5px}.result{margin-top:18px;padding:17px;border-radius:14px;background:linear-gradient(130deg,#292347,#183a36);border:1px solid #4e5570}.result-label{font-size:12px;color:#c4c9d7}.big{font-size:clamp(27px,4vw,40px);font-weight:850;line-height:1.25;overflow-wrap:anywhere;margin:5px 0;color:var(--green)}.full{font-size:12px;color:#c1cccf;overflow-wrap:anywhere}.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.detail{background:#0c1420a8;padding:10px;border-radius:10px;min-width:0}.detail small{display:block;color:var(--muted);font-size:11px}.detail strong{display:block;font-size:14px;overflow-wrap:anywhere}.switch{display:grid;grid-template-columns:1fr 1fr;gap:7px;background:#0e1421;padding:5px;border-radius:12px;margin-bottom:18px}.switch button,button.action{border:0;border-radius:9px;padding:10px;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:700;cursor:pointer}.switch button.active{background:#244238;color:#a8f0c5}.action{width:100%;padding:11px!important;border:1px solid #3e6959!important;background:#1d4939!important;color:#c2f5d7!important;margin-top:3px}.placeholder{min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px dashed #46516a;background:#11172588;box-shadow:none;color:#7f8aa0}.placeholder b{font-size:16px;color:#aeb8cb}.plus{font-size:34px}.hidden{display:none!important}@media(max-width:760px){body{padding:16px 12px;background:linear-gradient(135deg,rgba(9,12,22,.84),rgba(9,12,22,.76)),url("tall.jpeg") center center/cover fixed no-repeat,var(--bg)}.dashboard{grid-template-columns:1fr;gap:12px}.panel{padding:17px}.placeholder{min-height:120px}}@media(max-width:390px){.details{grid-template-columns:1fr}}
+:root{color-scheme:dark;--bg:#0d1019;--panel:#171d2b;--text:#f4f6fb;--muted:#9da9bf;--line:#303b52;--purple:#aa98ff;--green:#8fe0b2}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;background:linear-gradient(135deg,rgba(9,12,22,.34),rgba(9,12,22,.28)),url("long.jpeg") center center/cover fixed no-repeat,var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}header{max-width:1400px;margin:0 auto 22px}h1{font-size:clamp(25px,4vw,36px);margin:0}header p,.sub{color:var(--muted);margin:4px 0 0}.tag,.pill{border:1px solid #3d6958;background:#17382e;color:#a7e8c2;border-radius:999px;padding:4px 10px;font-size:11px}.dashboard{max-width:1400px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.panel{background:linear-gradient(145deg,rgba(25,32,49,.70),rgba(15,22,36,.64));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:19px;padding:22px;min-width:0;box-shadow:0 16px 40px #0003}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px}.head h2{font-size:21px;margin:0}.aa h2{color:#c6b8ff}.money h2{color:var(--green)}.field{margin-bottom:15px}label{display:block;color:#bdc7d8;font-size:13px;margin-bottom:6px}input,select{width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--line);background:rgba(7,13,25,.62);color:var(--text);font:inherit;font-size:17px;outline:none}input:focus,select:focus{border-color:var(--purple)}.hint,.formula{color:var(--muted);font-size:11px;margin-top:5px}.result{margin-top:18px;padding:17px;border-radius:14px;background:linear-gradient(130deg,rgba(65,53,103,.62),rgba(25,75,65,.58));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid #ffffff35}.result-label{font-size:12px;color:#c4c9d7}.big{font-size:clamp(27px,4vw,40px);font-weight:850;line-height:1.25;overflow-wrap:anywhere;margin:5px 0;color:var(--green)}.full{font-size:12px;color:#c1cccf;overflow-wrap:anywhere}.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.detail{background:rgba(7,13,25,.48);backdrop-filter:blur(6px);padding:10px;border-radius:10px;min-width:0}.detail small{display:block;color:var(--muted);font-size:11px}.detail strong{display:block;font-size:14px;overflow-wrap:anywhere}.switch{display:grid;grid-template-columns:1fr 1fr;gap:7px;background:rgba(7,13,25,.48);backdrop-filter:blur(8px);padding:5px;border-radius:12px;margin-bottom:18px}.switch button,button.action{border:0;border-radius:9px;padding:10px;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:700;cursor:pointer}.switch button.active{background:#244238;color:#a8f0c5}.action{width:100%;padding:11px!important;border:1px solid #3e6959!important;background:#1d4939!important;color:#c2f5d7!important;margin-top:3px}.placeholder{background:rgba(13,19,32,.48);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px dashed #46516a;background:#11172588;box-shadow:none;color:#7f8aa0}.placeholder b{font-size:16px;color:#aeb8cb}.plus{font-size:34px}.hidden{display:none!important}@media(max-width:760px){body{padding:16px 12px;background:linear-gradient(135deg,rgba(9,12,22,.40),rgba(9,12,22,.34)),url("tall.jpeg") center center/cover fixed no-repeat,var(--bg)}.dashboard{grid-template-columns:1fr;gap:12px}.panel{padding:17px}.placeholder{min-height:120px}}@media(max-width:390px){.details{grid-template-columns:1fr}}
 .percent h2{color:#e9c77b}.percent .switch button.active{background:#493b1d;color:#ffe2a0}
-.percent .result{background:linear-gradient(130deg,#3b3020,#292347)}
+.percent .result{background:linear-gradient(130deg,rgba(91,68,30,.62),rgba(52,39,88,.60));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .percent .big{color:#ffe0a0}
 </style></head><body>
 <header><h1>n2xxn__</h1><p>Roblox Universal Calculator · เครื่องมือคำนวณสำหรับเกม Roblox</p></header>
@@ -23,11 +23,11 @@
 <section class="panel percent"><div class="head"><div><h2 style="color:#e9c77b">％ Percentage Calculator</h2><div class="sub">คำนวณเปอร์เซ็นต์และย้อนหาค่าก่อนเพิ่มเปอร์เซ็นต์</div></div><span class="pill">ACTIVE</span></div>
 <div class="switch"><button id="percentModeAdd" class="active" aria-pressed="true">คำนวณหลังเพิ่ม %</button><button id="percentModeReverse" aria-pressed="false">ย้อนหาค่าก่อนเพิ่ม %</button></div>
 <div id="percentAddFields">
- <div class="field"><label for="percentBase">จำนวนตั้งต้น</label><input id="percentBase" value="0" inputmode="decimal" autocomplete="off"></div>
+ <div class="field"><label for="percentBase">จำนวนตั้งต้น</label><input id="percentBase" type="text" value="0" inputmode="decimal" autocomplete="off"><div class="hint">ใส่จำนวนเต็ม เช่น 1500000 (ไม่ใช้ K / M / B)</div></div>
  <div class="field"><label for="percentValue">เปอร์เซ็นต์ที่เพิ่ม (%)</label><input id="percentValue" value="0" inputmode="decimal" autocomplete="off"></div>
 </div>
 <div id="percentReverseFields" class="hidden">
- <div class="field"><label for="percentFinal">จำนวนหลังเพิ่มเปอร์เซ็นต์แล้ว</label><input id="percentFinal" value="0" inputmode="decimal" autocomplete="off"></div>
+ <div class="field"><label for="percentFinal">จำนวนหลังเพิ่มเปอร์เซ็นต์แล้ว</label><input id="percentFinal" type="text" value="0" inputmode="decimal" autocomplete="off"><div class="hint">ใส่จำนวนเต็ม เช่น 1875000 (ไม่ใช้ K / M / B)</div></div>
  <div class="field"><label for="percentReverseValue">เปอร์เซ็นต์ที่เพิ่ม (%)</label><input id="percentReverseValue" value="0" inputmode="decimal" autocomplete="off"></div>
 </div>
 <div class="result" aria-live="polite"><div class="result-label" id="percentResultLabel">จำนวนหลังเพิ่มเปอร์เซ็นต์</div><div class="big" id="percentResult">0</div><div class="full" id="percentFull">0</div><div class="details"><div class="detail"><small id="percentDetailLabel">จำนวนที่เพิ่ม</small><strong id="percentDetail">0</strong></div><div class="detail"><small>เปอร์เซ็นต์</small><strong id="percentShown">0%</strong></div></div></div>
@@ -48,6 +48,14 @@ function setMode(m){mode=m;$('modeEarn').classList.toggle('active',m==='earn');$
 document.querySelectorAll('.aa input').forEach(x=>x.addEventListener('input',aa));$('aaReset').onclick=()=>{$('damage').value=0;$('weakness').value=0;$('resistance').value=0;aa()};['rate','duration','durationUnit','currentMoney','target'].forEach(id=>$(id).addEventListener('input',money));$('durationUnit').addEventListener('change',money);$('modeEarn').onclick=()=>setMode('earn');$('modeTime').onclick=()=>setMode('time');$('moneyReset').onclick=()=>{$('rate').value='0';$('duration').value='0';$('durationUnit').value='1';$('currentMoney').value='0';$('target').value='0';money()};aa();money();
 
 let percentMode='add';
+const percentNumber = value => {
+ const cleaned=String(value??'').replace(/,/g,'').trim();
+ if(!/^\d+(?:\.\d+)?$/.test(cleaned)) return NaN;
+ return Number(cleaned);
+};
+const percentFormat = value => Number.isFinite(value)
+ ? value.toLocaleString('en-US',{maximumFractionDigits:6})
+ : 'กรุณาตรวจสอบตัวเลขที่กรอก';
 function setPercentMode(next){
  percentMode=next;
  $('percentModeAdd').classList.toggle('active',next==='add');
@@ -59,29 +67,27 @@ function setPercentMode(next){
  calculatePercent();
 }
 function calculatePercent(){
- const pct = percentMode==='add'
-   ? (Number($('percentValue').value)||0)
-   : (Number($('percentReverseValue').value)||0);
- let answer=0, delta=0, formula='';
+ const pct=percentNumber(percentMode==='add' ? $('percentValue').value : $('percentReverseValue').value);
+ let answer=NaN,delta=NaN,formula='';
  if(percentMode==='add'){
-   const baseValue=toNum(parse($('percentBase').value));
-   answer=baseValue*(1+pct/100);
+   const baseValue=percentNumber($('percentBase').value);
+   answer=Number.isFinite(baseValue)&&Number.isFinite(pct) ? baseValue*(1+pct/100) : NaN;
    delta=answer-baseValue;
    $('percentResultLabel').textContent='จำนวนหลังเพิ่มเปอร์เซ็นต์';
    $('percentDetailLabel').textContent='จำนวนที่เพิ่ม';
-   formula=`ผลลัพธ์ = ${$('percentBase').value||0} × (1 + ${pct}% ÷ 100)`;
+   formula=`ผลลัพธ์ = ${$('percentBase').value||0} × (1 + ${Number.isFinite(pct)?pct:0}% ÷ 100)`;
  }else{
-   const finalValue=toNum(parse($('percentFinal').value));
-   answer=(1+pct/100)>0 ? finalValue/(1+pct/100) : NaN;
+   const finalValue=percentNumber($('percentFinal').value);
+   answer=Number.isFinite(finalValue)&&Number.isFinite(pct)&&pct>-100 ? finalValue/(1+pct/100) : NaN;
    delta=finalValue-answer;
    $('percentResultLabel').textContent='จำนวนก่อนเพิ่มเปอร์เซ็นต์';
    $('percentDetailLabel').textContent='จำนวนที่เพิ่มเข้ามา';
-   formula=`จำนวนก่อนเพิ่ม = ${$('percentFinal').value||0} ÷ (1 + ${pct}% ÷ 100)`;
+   formula=`จำนวนก่อนเพิ่ม = ${$('percentFinal').value||0} ÷ (1 + ${Number.isFinite(pct)?pct:0}% ÷ 100)`;
  }
- $('percentResult').textContent=short(answer);
- $('percentFull').textContent=full(answer);
- $('percentDetail').textContent=short(delta);
- $('percentShown').textContent=pct+'%';
+ $('percentResult').textContent=percentFormat(answer);
+ $('percentFull').textContent=Number.isFinite(answer)?'ผลลัพธ์แบบตัวเลขเต็ม':'ตรวจสอบข้อมูล: ใช้ตัวเลขเท่านั้น และโหมดย้อนค่าต้องมากกว่า -100%';
+ $('percentDetail').textContent=percentFormat(delta);
+ $('percentShown').textContent=Number.isFinite(pct)?pct+'%':'—';
  $('percentFormula').textContent=formula;
 }
 ['percentBase','percentValue','percentFinal','percentReverseValue'].forEach(id=>$(id).addEventListener('input',calculatePercent));
