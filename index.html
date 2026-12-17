@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>n2xxn__ | Roblox Universal Calculator</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1019;--panel:#171d2b;--text:#f4f6fb;--muted:#9da9bf;--line:#303b52;--purple:#aa98ff;--green:#8fe0b2}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;background:linear-gradient(135deg,rgba(9,12,22,.80),rgba(9,12,22,.72)),url("long.jpeg") center center/cover fixed no-repeat,var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}header{max-width:1400px;margin:0 auto 22px}h1{font-size:clamp(25px,4vw,36px);margin:0}header p,.sub{color:var(--muted);margin:4px 0 0}.tag,.pill{border:1px solid #3d6958;background:#17382e;color:#a7e8c2;border-radius:999px;padding:4px 10px;font-size:11px}.dashboard{max-width:1400px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.panel{background:linear-gradient(145deg,#1b2233,#131927);border:1px solid var(--line);border-radius:19px;padding:22px;min-width:0;box-shadow:0 16px 40px #0003}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px}.head h2{font-size:21px;margin:0}.aa h2{color:#c6b8ff}.money h2{color:var(--green)}.field{margin-bottom:15px}label{display:block;color:#bdc7d8;font-size:13px;margin-bottom:6px}input,select{width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--line);background:#0e1421;color:var(--text);font:inherit;font-size:17px;outline:none}input:focus,select:focus{border-color:var(--purple)}.hint,.formula{color:var(--muted);font-size:11px;margin-top:5px}.result{margin-top:18px;padding:17px;border-radius:14px;background:linear-gradient(130deg,#292347,#183a36);border:1px solid #4e5570}.result-label{font-size:12px;color:#c4c9d7}.big{font-size:clamp(27px,4vw,40px);font-weight:850;line-height:1.25;overflow-wrap:anywhere;margin:5px 0;color:var(--green)}.full{font-size:12px;color:#c1cccf;overflow-wrap:anywhere}.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.detail{background:#0c1420a8;padding:10px;border-radius:10px;min-width:0}.detail small{display:block;color:var(--muted);font-size:11px}.detail strong{display:block;font-size:14px;overflow-wrap:anywhere}.switch{display:grid;grid-template-columns:1fr 1fr;gap:7px;background:#0e1421;padding:5px;border-radius:12px;margin-bottom:18px}.switch button,button.action{border:0;border-radius:9px;padding:10px;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:700;cursor:pointer}.switch button.active{background:#244238;color:#a8f0c5}.action{width:100%;padding:11px!important;border:1px solid #3e6959!important;background:#1d4939!important;color:#c2f5d7!important;margin-top:3px}.placeholder{min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px dashed #46516a;background:#11172588;box-shadow:none;color:#7f8aa0}.placeholder b{font-size:16px;color:#aeb8cb}.plus{font-size:34px}.hidden{display:none!important}@media(max-width:760px){body{padding:16px 12px;background:linear-gradient(135deg,rgba(9,12,22,.84),rgba(9,12,22,.76)),url("tall.jpeg") center center/cover fixed no-repeat,var(--bg)}.dashboard{grid-template-columns:1fr;gap:12px}.panel{padding:17px}.placeholder{min-height:120px}}@media(max-width:390px){.details{grid-template-columns:1fr}}
+.percent h2{color:#e9c77b}.percent .switch button.active{background:#493b1d;color:#ffe2a0}
+.percent .result{background:linear-gradient(130deg,#3b3020,#292347)}
+.percent .big{color:#ffe0a0}
+</style></head><body>
+<header><h1>n2xxn__</h1><p>Roblox Universal Calculator · เครื่องมือคำนวณสำหรับเกม Roblox</p></header>
+<main class="dashboard">
+<section class="panel aa"><div class="head"><div><h2>⚔️ AA · Damage</h2><div class="sub">Anime Adventures Damage Calculator</div></div><span class="pill">ACTIVE</span></div>
+<div class="field"><label for="damage">1. ดาเมจพื้นฐาน (Damage)</label><input id="damage" type="number" min="0" step="any" value="0"></div>
+<div class="field"><label for="weakness">2. Weakness (%)</label><input id="weakness" type="number" min="0" step="any" value="0"></div>
+<div class="field"><label for="resistance">3. Resistance</label><input id="resistance" type="number" min="0" step="any" value="0"></div>
+<div class="result"><div class="result-label">ดาเมจหลังคำนวณ</div><div class="big" id="aaResult">0</div><div class="details"><div class="detail"><small>Weakness รวม</small><strong id="weakLabel">0%</strong></div><div class="detail"><small>Resistance</small><strong id="resLabel">0</strong></div></div><div class="formula" id="aaFormula"></div></div><button class="action" id="aaReset">รีเซ็ตค่า AA</button></section>
+<section class="panel money"><div class="head"><div><h2>💰 Money Calculator</h2><div class="sub">คำนวณเงินและเวลาที่ต้องใช้</div></div><span class="pill">ACTIVE</span></div>
+<div class="switch"><button id="modeEarn" class="active" aria-pressed="true">เงินที่จะได้รับ</button><button id="modeTime" aria-pressed="false">เวลาที่ต้องใช้</button></div>
+<div class="field"><label for="rate">เงินที่ได้รับต่อวินาที</label><input id="rate" value="0" autocomplete="off"><div class="hint">ใส่ตัวเลขเต็มหรือตัวย่อ เช่น 10000, 10K, 1.5M</div></div>
+<div id="earnFields"><div class="field"><label for="duration">ระยะเวลาที่ฟาร์ม</label><input id="duration" value="0" inputmode="decimal"></div><div class="field"><label for="durationUnit">หน่วยเวลา</label><select id="durationUnit"><option value="1">วินาที</option><option value="60">นาที</option><option value="3600">ชั่วโมง</option><option value="86400">วัน</option></select></div></div>
+<div id="timeFields" class="hidden"><div class="field"><label for="currentMoney">เงินที่มีอยู่ตอนนี้</label><input id="currentMoney" value="0" autocomplete="off"><div class="hint">เงินคงเหลือปัจจุบัน เช่น 146.1M</div></div><div class="field"><label for="target">จำนวนเงินเป้าหมาย</label><input id="target" value="0" autocomplete="off"></div></div>
+<div class="result" aria-live="polite"><div class="result-label" id="moneyResultLabel">เงินที่จะได้รับ</div><div class="big" id="moneyResult">0</div><div class="full" id="moneyFull">0</div><div class="details"><div class="detail"><small>อัตรารายได้</small><strong id="rateLabel">0 / วินาที</strong></div><div class="detail"><small id="extraLabel">เวลาฟาร์ม</small><strong id="extraValue">0 วินาที</strong></div></div><div class="details hidden" id="progressDetails"><div class="detail"><small>เงินที่ยังขาด</small><strong id="remainingLabel">0</strong></div><div class="detail"><small>เงินปัจจุบัน / เป้าหมาย</small><strong id="progressLabel">0 / 0</strong></div></div></div>
+<button class="action" id="moneyReset">รีเซ็ตค่า Money</button><div class="formula" id="moneyFormula">เงินที่ได้รับ = เงินต่อวินาที × จำนวนวินาที</div></section>
+<section class="panel percent"><div class="head"><div><h2 style="color:#e9c77b">％ Percentage Calculator</h2><div class="sub">คำนวณเปอร์เซ็นต์และย้อนหาค่าก่อนเพิ่มเปอร์เซ็นต์</div></div><span class="pill">ACTIVE</span></div>
+<div class="switch"><button id="percentModeAdd" class="active" aria-pressed="true">คำนวณหลังเพิ่ม %</button><button id="percentModeReverse" aria-pressed="false">ย้อนหาค่าก่อนเพิ่ม %</button></div>
+<div id="percentAddFields">
+ <div class="field"><label for="percentBase">จำนวนตั้งต้น</label><input id="percentBase" value="0" inputmode="decimal" autocomplete="off"></div>
+ <div class="field"><label for="percentValue">เปอร์เซ็นต์ที่เพิ่ม (%)</label><input id="percentValue" value="0" inputmode="decimal" autocomplete="off"></div>
+</div>
+<div id="percentReverseFields" class="hidden">
+ <div class="field"><label for="percentFinal">จำนวนหลังเพิ่มเปอร์เซ็นต์แล้ว</label><input id="percentFinal" value="0" inputmode="decimal" autocomplete="off"></div>
+ <div class="field"><label for="percentReverseValue">เปอร์เซ็นต์ที่เพิ่ม (%)</label><input id="percentReverseValue" value="0" inputmode="decimal" autocomplete="off"></div>
+</div>
+<div class="result" aria-live="polite"><div class="result-label" id="percentResultLabel">จำนวนหลังเพิ่มเปอร์เซ็นต์</div><div class="big" id="percentResult">0</div><div class="full" id="percentFull">0</div><div class="details"><div class="detail"><small id="percentDetailLabel">จำนวนที่เพิ่ม</small><strong id="percentDetail">0</strong></div><div class="detail"><small>เปอร์เซ็นต์</small><strong id="percentShown">0%</strong></div></div></div>
+<button class="action" id="percentReset">รีเซ็ตค่า Percentage</button><div class="formula" id="percentFormula">ผลลัพธ์ = จำนวนตั้งต้น × (1 + เปอร์เซ็นต์ ÷ 100)</div></section><section class="panel placeholder"><div class="plus">＋</div><b>ช่องเครื่องมือที่ 4</b><span class="sub">Coming Soon</span></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const units={K:3,M:6,B:9,T:12,Qd:15,Qn:18,Sx:21,Sp:24,Oc:27,No:30,De:33,UDe:36,DDe:39,TDe:42,Vg:63,Tg:66,Qa:69,Qi:72,Se:75,Sg:78,Og:81,Ng:84,Ce:303,UCe:306,DCe:309,TCe:312,DC:333,TC:336,QdC:339,QnC:342,SxC:345,SpC:348,OcC:351,NoC:354};
+const unitsLower=Object.fromEntries(Object.entries(units).map(([k,v])=>[k.toLowerCase(),v]));
+function parse(v){let m=String(v??'').trim().replace(/,/g,'').match(/^([+]?(?:\d+\.?\d*|\.\d+))\s*([a-zA-Z]*)$/);if(!m)return null;let suffix=m[2].toLowerCase(),exp=suffix?unitsLower[suffix]:0;if(exp===undefined)return null;let [a,b='']=m[1].replace('+','').split('.');let c=BigInt((a||'0')+b),s=b.length-exp;if(s<0){c*=10n**BigInt(-s);s=0}while(s&&c%10n===0n){c/=10n;s--}return {c,s}}
+function toNum(a){if(!a)return NaN;let str=a.c.toString(),pos=str.length-a.s;if(pos<=0)str='0'.repeat(1-pos)+str,pos=1;return Number(str.slice(0,pos)+ (a.s?'.'+str.slice(pos):''))}
+function short(n){if(!Number.isFinite(n))return '—';if(n===0)return '0';let list=Object.entries(units).sort((a,b)=>a[1]-b[1]);let chosen=null;for(let [s,e] of list){if(Math.abs(n)>=10**e)chosen=[s,e];else break}if(!chosen)return n.toLocaleString('en-US',{maximumFractionDigits:3});let [s,e]=chosen;return (n/10**e).toLocaleString('en-US',{maximumFractionDigits:3})+s}
+function full(n){return Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:3}):'—'}
+function aa(){let d=Number($('damage').value)||0,w=Math.max(0,Number($('weakness').value)||0),r=Math.max(0,Number($('resistance').value)||0),v=d*(1+w/100)*100/(100+r);$('aaResult').textContent=full(v);$('weakLabel').textContent=w+'%';$('resLabel').textContent=r;$('aaFormula').textContent=`${full(d)} × (1 + ${w}% ÷ 100) × 100 ÷ (100 + ${r})`}
+let mode='earn';function secondsText(n){if(!Number.isFinite(n))return '—';if(n<=0)return '0 วินาที';let d=Math.floor(n/86400);n%=86400;let h=Math.floor(n/3600);n%=3600;let m=Math.floor(n/60);n%=60;let a=[];if(d)a.push(d+' วัน');if(h)a.push(h+' ชั่วโมง');if(m)a.push(m+' นาที');if(n||!a.length)a.push(Number(n.toFixed(2))+' วินาที');return a.join(' ')}
+function money(){let rate=toNum(parse($('rate').value));$('rateLabel').textContent=short(rate)+' / วินาที';if(mode==='earn'){let sec=Math.max(0,Number($('duration').value)||0)*Number($('durationUnit').value),v=rate*sec;$('moneyResultLabel').textContent='เงินที่จะได้รับ';$('moneyResult').textContent=short(v);$('moneyFull').textContent=full(v);$('extraLabel').textContent='เวลาฟาร์ม';$('extraValue').textContent=secondsText(sec);$('progressDetails').classList.add('hidden');$('moneyFormula').textContent='เงินที่ได้รับ = เงินต่อวินาที × จำนวนวินาที'}else{let cur=toNum(parse($('currentMoney').value)),target=toNum(parse($('target').value));let remaining=Math.max(0,target-cur),sec=rate>0?remaining/rate:(remaining===0?0:NaN);$('moneyResultLabel').textContent='เวลาที่ต้องใช้เพื่อถึงเป้าหมาย';$('moneyResult').textContent=secondsText(sec);$('moneyFull').textContent=Number.isFinite(sec)?full(sec)+' วินาที':'กรุณากรอกรายได้ต่อวินาที';$('extraLabel').textContent='เงินเป้าหมาย';$('extraValue').textContent=short(target);$('progressDetails').classList.remove('hidden');$('remainingLabel').textContent=short(remaining);$('progressLabel').textContent=short(cur)+' / '+short(target);$('moneyFormula').textContent=`เวลาที่ต้องใช้ = (${short(target)} − ${short(cur)}) ÷ ${short(rate)} ต่อวินาที`}}
+function setMode(m){mode=m;$('modeEarn').classList.toggle('active',m==='earn');$('modeTime').classList.toggle('active',m==='time');$('modeEarn').setAttribute('aria-pressed',m==='earn');$('modeTime').setAttribute('aria-pressed',m==='time');$('earnFields').classList.toggle('hidden',m!=='earn');$('timeFields').classList.toggle('hidden',m!=='time');money()}
+document.querySelectorAll('.aa input').forEach(x=>x.addEventListener('input',aa));$('aaReset').onclick=()=>{$('damage').value=0;$('weakness').value=0;$('resistance').value=0;aa()};['rate','duration','durationUnit','currentMoney','target'].forEach(id=>$(id).addEventListener('input',money));$('durationUnit').addEventListener('change',money);$('modeEarn').onclick=()=>setMode('earn');$('modeTime').onclick=()=>setMode('time');$('moneyReset').onclick=()=>{$('rate').value='0';$('duration').value='0';$('durationUnit').value='1';$('currentMoney').value='0';$('target').value='0';money()};aa();money();
+
+let percentMode='add';
+function setPercentMode(next){
+ percentMode=next;
+ $('percentModeAdd').classList.toggle('active',next==='add');
+ $('percentModeReverse').classList.toggle('active',next==='reverse');
+ $('percentModeAdd').setAttribute('aria-pressed',String(next==='add'));
+ $('percentModeReverse').setAttribute('aria-pressed',String(next==='reverse'));
+ $('percentAddFields').classList.toggle('hidden',next!=='add');
+ $('percentReverseFields').classList.toggle('hidden',next!=='reverse');
+ calculatePercent();
+}
+function calculatePercent(){
+ const pct = percentMode==='add'
+   ? (Number($('percentValue').value)||0)
+   : (Number($('percentReverseValue').value)||0);
+ let answer=0, delta=0, formula='';
+ if(percentMode==='add'){
+   const baseValue=toNum(parse($('percentBase').value));
+   answer=baseValue*(1+pct/100);
+   delta=answer-baseValue;
+   $('percentResultLabel').textContent='จำนวนหลังเพิ่มเปอร์เซ็นต์';
+   $('percentDetailLabel').textContent='จำนวนที่เพิ่ม';
+   formula=`ผลลัพธ์ = ${$('percentBase').value||0} × (1 + ${pct}% ÷ 100)`;
+ }else{
+   const finalValue=toNum(parse($('percentFinal').value));
+   answer=(1+pct/100)>0 ? finalValue/(1+pct/100) : NaN;
+   delta=finalValue-answer;
+   $('percentResultLabel').textContent='จำนวนก่อนเพิ่มเปอร์เซ็นต์';
+   $('percentDetailLabel').textContent='จำนวนที่เพิ่มเข้ามา';
+   formula=`จำนวนก่อนเพิ่ม = ${$('percentFinal').value||0} ÷ (1 + ${pct}% ÷ 100)`;
+ }
+ $('percentResult').textContent=short(answer);
+ $('percentFull').textContent=full(answer);
+ $('percentDetail').textContent=short(delta);
+ $('percentShown').textContent=pct+'%';
+ $('percentFormula').textContent=formula;
+}
+['percentBase','percentValue','percentFinal','percentReverseValue'].forEach(id=>$(id).addEventListener('input',calculatePercent));
+$('percentModeAdd').onclick=()=>setPercentMode('add');
+$('percentModeReverse').onclick=()=>setPercentMode('reverse');
+$('percentReset').onclick=()=>{
+ ['percentBase','percentValue','percentFinal','percentReverseValue'].forEach(id=>$(id).value='0');
+ setPercentMode('add');
+};
+calculatePercent();
+
+</script></body></html>
