@@ -1,12 +1,34 @@
 <!doctype html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>n2xxn__ | Roblox Universal Calculator</title>
+<link rel="icon" type="image/png" href="Favicon.png">
 <style>
 :root{color-scheme:dark;--bg:#0d1019;--panel:#171d2b;--text:#f4f6fb;--muted:#9da9bf;--line:#303b52;--purple:#aa98ff;--green:#8fe0b2}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;background:linear-gradient(135deg,rgba(9,12,22,.34),rgba(9,12,22,.28)),url("long.jpeg") center center/cover fixed no-repeat,var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}header{max-width:1400px;margin:0 auto 22px}h1{font-size:clamp(25px,4vw,36px);margin:0}header p,.sub{color:var(--muted);margin:4px 0 0}.tag,.pill{border:1px solid #3d6958;background:#17382e;color:#a7e8c2;border-radius:999px;padding:4px 10px;font-size:11px}.dashboard{max-width:1400px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.panel{background:linear-gradient(145deg,rgba(25,32,49,.70),rgba(15,22,36,.64));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:19px;padding:22px;min-width:0;box-shadow:0 16px 40px #0003}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px}.head h2{font-size:21px;margin:0}.aa h2{color:#c6b8ff}.money h2{color:var(--green)}.field{margin-bottom:15px}label{display:block;color:#bdc7d8;font-size:13px;margin-bottom:6px}input,select{width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--line);background:rgba(7,13,25,.62);color:var(--text);font:inherit;font-size:17px;outline:none}input:focus,select:focus{border-color:var(--purple)}.hint,.formula{color:var(--muted);font-size:11px;margin-top:5px}.result{margin-top:18px;padding:17px;border-radius:14px;background:linear-gradient(130deg,rgba(65,53,103,.62),rgba(25,75,65,.58));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid #ffffff35}.result-label{font-size:12px;color:#c4c9d7}.big{font-size:clamp(27px,4vw,40px);font-weight:850;line-height:1.25;overflow-wrap:anywhere;margin:5px 0;color:var(--green)}.full{font-size:12px;color:#c1cccf;overflow-wrap:anywhere}.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.detail{background:rgba(7,13,25,.48);backdrop-filter:blur(6px);padding:10px;border-radius:10px;min-width:0}.detail small{display:block;color:var(--muted);font-size:11px}.detail strong{display:block;font-size:14px;overflow-wrap:anywhere}.switch{display:grid;grid-template-columns:1fr 1fr;gap:7px;background:rgba(7,13,25,.48);backdrop-filter:blur(8px);padding:5px;border-radius:12px;margin-bottom:18px}.switch button,button.action{border:0;border-radius:9px;padding:10px;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:700;cursor:pointer}.switch button.active{background:#244238;color:#a8f0c5}.action{width:100%;padding:11px!important;border:1px solid #3e6959!important;background:#1d4939!important;color:#c2f5d7!important;margin-top:3px}.placeholder{background:rgba(13,19,32,.48);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px dashed #46516a;background:#11172588;box-shadow:none;color:#7f8aa0}.placeholder b{font-size:16px;color:#aeb8cb}.plus{font-size:34px}.hidden{display:none!important}@media(max-width:760px){body{padding:16px 12px;background:linear-gradient(135deg,rgba(9,12,22,.40),rgba(9,12,22,.34)),url("tall.jpeg") center center/cover fixed no-repeat,var(--bg)}.dashboard{grid-template-columns:1fr;gap:12px}.panel{padding:17px}.placeholder{min-height:120px}}@media(max-width:390px){.details{grid-template-columns:1fr}}
 .percent h2{color:#e9c77b}.percent .switch button.active{background:#493b1d;color:#ffe2a0}
 .percent .result{background:linear-gradient(130deg,rgba(91,68,30,.62),rgba(52,39,88,.60));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .percent .big{color:#ffe0a0}
+
+/* n2xxn__ glass interaction: reveal the wallpaper until a tool is selected */
+.panel,.placeholder{
+ background:rgba(12,18,32,.20)!important;
+ border-color:rgba(220,225,255,.24);
+ backdrop-filter:blur(3px);
+ -webkit-backdrop-filter:blur(3px);
+ transition:background .28s ease,backdrop-filter .28s ease,border-color .28s ease,box-shadow .28s ease;
+}
+.panel.is-active,.placeholder.is-active{
+ background:rgba(15,21,36,.88)!important;
+ border-color:rgba(190,175,255,.62);
+ backdrop-filter:blur(15px);
+ -webkit-backdrop-filter:blur(15px);
+ box-shadow:0 18px 48px rgba(0,0,0,.34),0 0 0 1px rgba(190,175,255,.10);
+}
+body{background-blend-mode:normal}
+@media(max-width:760px){
+ .panel,.placeholder{background:rgba(12,18,32,.20)!important}
+ .panel.is-active,.placeholder.is-active{background:rgba(15,21,36,.90)!important}
+}
 </style></head><body>
-<header><h1>n2xxn__</h1><p>Roblox Universal Calculator · เครื่องมือคำนวณสำหรับเกม Roblox</p></header>
+<header><h1>n2xxn__ tool</h1><p>· เครื่องมือสำหรับคาหนุว</p></header>
 <main class="dashboard">
 <section class="panel aa"><div class="head"><div><h2>⚔️ AA · Damage</h2><div class="sub">Anime Adventures Damage Calculator</div></div><span class="pill">ACTIVE</span></div>
 <div class="field"><label for="damage">1. ดาเมจพื้นฐาน (Damage)</label><input id="damage" type="number" min="0" step="any" value="0"></div>
@@ -98,5 +120,19 @@ $('percentReset').onclick=()=>{
  setPercentMode('add');
 };
 calculatePercent();
+
+
+// Highlight only the tool card being used; clicking outside clears the highlight.
+document.querySelectorAll('.dashboard > .panel').forEach(panel=>{
+ panel.addEventListener('click',()=>{
+  document.querySelectorAll('.dashboard > .panel').forEach(card=>card.classList.remove('is-active'));
+  panel.classList.add('is-active');
+ });
+});
+document.addEventListener('click',event=>{
+ if(!event.target.closest('.dashboard > .panel')){
+  document.querySelectorAll('.dashboard > .panel').forEach(card=>card.classList.remove('is-active'));
+ }
+});
 
 </script></body></html>
