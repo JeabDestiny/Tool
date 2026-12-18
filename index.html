@@ -42,11 +42,11 @@ button,input,select{font:inherit}button{cursor:pointer}.app{position:relative;z-
 <section class="panel percent"><div class="head"><div><h2 style="color:#e9c77b">％ Percentage Calculator</h2><div class="sub">คำนวณเปอร์เซ็นต์และย้อนหาค่าก่อนเพิ่มเปอร์เซ็นต์</div></div><span class="pill">ACTIVE</span></div>
 <div class="switch"><button id="percentModeAdd" class="active" aria-pressed="true">คำนวณหลังเพิ่ม %</button><button id="percentModeReverse" aria-pressed="false">ย้อนหาค่าก่อนเพิ่ม %</button></div>
 <div id="percentAddFields">
- <div class="field"><label for="percentBase">จำนวนตั้งต้น</label><input id="percentBase" type="text" value="0" inputmode="decimal" autocomplete="off"><div class="hint">ใส่จำนวนเต็ม เช่น 1500000 (ไม่ใช้ K / M / B)</div></div>
+ <div class="field"><label for="percentBase">จำนวนตั้งต้น</label><input id="percentBase" type="text" value="0" inputmode="decimal" autocomplete="off"><div class="hint">ใส่ตัวเลขเต็มหรือ Suffix เช่น 1500000, 150B, 1.5Qa</div></div>
  <div class="field"><label for="percentValue">เปอร์เซ็นต์ที่เพิ่ม (%)</label><input id="percentValue" value="0" inputmode="decimal" autocomplete="off"></div>
 </div>
 <div id="percentReverseFields" class="hidden">
- <div class="field"><label for="percentFinal">จำนวนหลังเพิ่มเปอร์เซ็นต์แล้ว</label><input id="percentFinal" type="text" value="0" inputmode="decimal" autocomplete="off"><div class="hint">ใส่จำนวนเต็ม เช่น 1875000 (ไม่ใช้ K / M / B)</div></div>
+ <div class="field"><label for="percentFinal">จำนวนหลังเพิ่มเปอร์เซ็นต์แล้ว</label><input id="percentFinal" type="text" value="0" inputmode="decimal" autocomplete="off"><div class="hint">ใส่ตัวเลขเต็มหรือ Suffix เช่น 1875000, 187.5B, 1.25Qd</div></div>
  <div class="field"><label for="percentReverseValue">เปอร์เซ็นต์ที่เพิ่ม (%)</label><input id="percentReverseValue" value="0" inputmode="decimal" autocomplete="off"></div>
 </div>
 <div class="result" aria-live="polite"><div class="result-label" id="percentResultLabel">จำนวนหลังเพิ่มเปอร์เซ็นต์</div><div class="big" id="percentResult">0</div><div class="full" id="percentFull">0</div><div class="details"><div class="detail"><small id="percentDetailLabel">จำนวนที่เพิ่ม</small><strong id="percentDetail">0</strong></div><div class="detail"><small>เปอร์เซ็นต์</small><strong id="percentShown">0%</strong></div></div></div>
@@ -56,72 +56,108 @@ button,input,select{font:inherit}button{cursor:pointer}.app{position:relative;z-
 <script>
 
 const $=id=>document.getElementById(id);
-const units={K:3,M:6,B:9,T:12,Qd:15,Qn:18,Sx:21,Sp:24,Oc:27,No:30,De:33,UDe:36,DDe:39,TDe:42,Vg:63,Tg:66,Qa:69,Qi:72,Se:75,Sg:78,Og:81,Ng:84,Ce:303,UCe:306,DCe:309,TCe:312,DC:333,TC:336,QdC:339,QnC:342,SxC:345,SpC:348,OcC:351,NoC:354};
-const unitsLower=Object.fromEntries(Object.entries(units).map(([k,v])=>[k.toLowerCase(),v]));
-function parse(v){let m=String(v??'').trim().replace(/,/g,'').match(/^([+]?(?:\d+\.?\d*|\.\d+))\s*([a-zA-Z]*)$/);if(!m)return null;let suffix=m[2].toLowerCase(),exp=suffix?unitsLower[suffix]:0;if(exp===undefined)return null;let [a,b='']=m[1].replace('+','').split('.');let c=BigInt((a||'0')+b),s=b.length-exp;if(s<0){c*=10n**BigInt(-s);s=0}while(s&&c%10n===0n){c/=10n;s--}return {c,s}}
-function toNum(a){if(!a)return NaN;let str=a.c.toString(),pos=str.length-a.s;if(pos<=0)str='0'.repeat(1-pos)+str,pos=1;return Number(str.slice(0,pos)+ (a.s?'.'+str.slice(pos):''))}
-function short(n){if(!Number.isFinite(n))return '—';if(n===0)return '0';let list=Object.entries(units).sort((a,b)=>a[1]-b[1]);let chosen=null;for(let [s,e] of list){if(Math.abs(n)>=10**e)chosen=[s,e];else break}if(!chosen)return n.toLocaleString('en-US',{maximumFractionDigits:3});let [s,e]=chosen;return (n/10**e).toLocaleString('en-US',{maximumFractionDigits:3})+s}
-function full(n){return Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:3}):'—'}
-function aa(){let d=Number($('damage').value)||0,w=Math.max(0,Number($('weakness').value)||0),r=Math.max(0,Number($('resistance').value)||0),v=d*(1+w/100)*100/(100+r);$('aaResult').textContent=full(v);$('weakLabel').textContent=w+'%';$('resLabel').textContent=r;$('aaFormula').textContent=`${full(d)} × (1 + ${w}% ÷ 100) × 100 ÷ (100 + ${r})`}
-let mode='earn';function secondsText(n){if(!Number.isFinite(n))return '—';if(n<=0)return '0 วินาที';let d=Math.floor(n/86400);n%=86400;let h=Math.floor(n/3600);n%=3600;let m=Math.floor(n/60);n%=60;let a=[];if(d)a.push(d+' วัน');if(h)a.push(h+' ชั่วโมง');if(m)a.push(m+' นาที');if(n||!a.length)a.push(Number(n.toFixed(2))+' วินาที');return a.join(' ')}
-function money(){let rate=toNum(parse($('rate').value));$('rateLabel').textContent=short(rate)+' / วินาที';if(mode==='earn'){let sec=Math.max(0,Number($('duration').value)||0)*Number($('durationUnit').value),v=rate*sec;$('moneyResultLabel').textContent='เงินที่จะได้รับ';$('moneyResult').textContent=short(v);$('moneyFull').textContent=full(v);$('extraLabel').textContent='เวลาฟาร์ม';$('extraValue').textContent=secondsText(sec);$('progressDetails').classList.add('hidden');$('moneyFormula').textContent='เงินที่ได้รับ = เงินต่อวินาที × จำนวนวินาที'}else{let cur=toNum(parse($('currentMoney').value)),target=toNum(parse($('target').value));let remaining=Math.max(0,target-cur),sec=rate>0?remaining/rate:(remaining===0?0:NaN);$('moneyResultLabel').textContent='เวลาที่ต้องใช้เพื่อถึงเป้าหมาย';$('moneyResult').textContent=secondsText(sec);$('moneyFull').textContent=Number.isFinite(sec)?full(sec)+' วินาที':'กรุณากรอกรายได้ต่อวินาที';$('extraLabel').textContent='เงินเป้าหมาย';$('extraValue').textContent=short(target);$('progressDetails').classList.remove('hidden');$('remainingLabel').textContent=short(remaining);$('progressLabel').textContent=short(cur)+' / '+short(target);$('moneyFormula').textContent=`เวลาที่ต้องใช้ = (${short(target)} − ${short(cur)}) ÷ ${short(rate)} ต่อวินาที`}}
+// Suffix aliases: multiple spellings can represent the same power of ten.
+// Qa is reserved for Quadrillion (10^15); Qag is Quadragintillion (10^123)
+// to avoid an impossible ambiguity when a user types "Qa" alone.
+const suffixEntries = [
+ ['K',3],['M',6],['B',9],['T',12],
+ ['Qa',15],['Qd',15],['Qi',18],['Qn',18],['Sx',21],['Sp',24],
+ ['Oc',27],['O',27],['No',30],['N',30],
+ ['Dc',33],['De',33],['Ud',36],['Dd',39],['Td',42],
+ ['Qad',45],['Qtd',45],['Qid',48],['Qnd',48],['Sxd',51],['Spd',54],['Ocd',57],['Nod',60],['Nd',60],
+ ['Vg',63],['V',63],['Uvg',66],['Dvg',69],['Tg',93],['Qag',123],
+ ['Qig',153],['Qng',153],['Sxg',183],['Spg',213],['Ocg',243],['Nog',273],['Ce',303],['Cn',303]
+];
+const units = Object.fromEntries(suffixEntries);
+const unitsLower = Object.fromEntries(suffixEntries.map(([k,v])=>[k.toLowerCase(),v]));
+const canonicalMap = new Map(); for (const [suffix,exp] of suffixEntries) if (!canonicalMap.has(exp)) canonicalMap.set(exp,suffix);
+const canonicalUnits = [...canonicalMap.entries()].sort((a,b)=>a[0]-b[0]);
+const pow10 = n => 10n ** BigInt(n);
+function normalizeDecimal(c,s){
+ c=BigInt(c); s=Math.max(0,Number(s)||0);
+ if(c===0n)return {c:0n,s:0};
+ while(s>0 && c%10n===0n){c/=10n;s--;}
+ return {c,s};
+}
+function parse(v){
+ const m=String(v??'').trim().replace(/,/g,'').match(/^([+]?(?:\d+\.?\d*|\.\d+))\s*([a-zA-Z]*)$/);
+ if(!m)return null;
+ const suffix=m[2].toLowerCase(),exp=suffix?unitsLower[suffix]:0;
+ if(exp===undefined)return null;
+ const [a,b='']=m[1].replace('+','').split('.');
+ let c=BigInt((a||'0')+b),s=b.length-exp;
+ if(s<0){c*=pow10(-s);s=0;}
+ return normalizeDecimal(c,s);
+}
+function decimalAdd(a,b){if(!a||!b)return null;const s=Math.max(a.s,b.s);return normalizeDecimal(a.c*pow10(s-a.s)+b.c*pow10(s-b.s),s)}
+function decimalSub(a,b){if(!a||!b)return null;const s=Math.max(a.s,b.s);return normalizeDecimal(a.c*pow10(s-a.s)-b.c*pow10(s-b.s),s)}
+function decimalMul(a,b){if(!a||!b)return null;return normalizeDecimal(a.c*b.c,a.s+b.s)}
+function decimalDiv(a,b,precision=24){if(!a||!b||b.c===0n)return null;const sign=(a.c<0n)!==(b.c<0n)?-1n:1n;const n=(a.c<0n?-a.c:a.c)*pow10(b.s+precision),d=(b.c<0n?-b.c:b.c)*pow10(a.s);return normalizeDecimal(sign*(n/d),precision)}
+function decimalToNumber(a){if(!a)return NaN;const digits=a.c.toString();if(digits.length-a.s>308)return a.c<0n?-Infinity:Infinity;if(digits.length-a.s < -324)return 0;return Number(a.c)/Math.pow(10,a.s)}
+function decimalPlain(a,maxFraction=6){
+ if(!a)return '—';let c=a.c,neg=c<0n;if(neg)c=-c;
+ let str=c.toString();if(a.s){str=str.padStart(a.s+1,'0');str=str.slice(0,-a.s)+'.'+str.slice(-a.s);}
+ let [whole,frac='']=str.split('.');frac=frac.slice(0,maxFraction).replace(/0+$/,'');
+ whole=whole.replace(/\B(?=(\d{3})+(?!\d))/g,',');return (neg?'-':'')+whole+(frac?'.'+frac:'');
+}
+function decimalShort(a){
+ if(!a)return '—';if(a.c===0n)return '0';
+ const digits=(a.c<0n?-a.c:a.c).toString().length-a.s-1;
+ let chosen=null;for(const [exp,suffix] of canonicalUnits){if(digits>=exp)chosen=[exp,suffix];else break;}
+ if(!chosen)return decimalPlain(a,3);
+ const [exp,suffix]=chosen;const scaled=decimalDiv(a, {c:pow10(exp),s:0}, 6);
+ return decimalPlain(scaled,3)+suffix;
+}
+function full(a){return decimalPlain(a,6)}
+function secondsText(n){if(!Number.isFinite(n))return '—';if(n<=0)return '0 วินาที';let d=Math.floor(n/86400);n%=86400;let h=Math.floor(n/3600);n%=3600;let m=Math.floor(n/60);n%=60;let a=[];if(d)a.push(d+' วัน');if(h)a.push(h+' ชั่วโมง');if(m)a.push(m+' นาที');if(n||!a.length)a.push(Number(n.toFixed(2))+' วินาที');return a.join(' ')}
+function aa(){let d=Number($('damage').value)||0,w=Math.max(0,Number($('weakness').value)||0),r=Math.max(0,Number($('resistance').value)||0),v=d*(1+w/100)*100/(100+r);$('aaResult').textContent=Number.isFinite(v)?v.toLocaleString('en-US',{maximumFractionDigits:3}):'—';$('weakLabel').textContent=w+'%';$('resLabel').textContent=r;$('aaFormula').textContent=`${d.toLocaleString('en-US')} × (1 + ${w}% ÷ 100) × 100 ÷ (100 + ${r})`}
+let mode='earn';
+function money(){
+ const rate=parse($('rate').value);$('rateLabel').textContent=decimalShort(rate)+' / วินาที';
+ if(mode==='earn'){
+  const sec=Math.max(0,Number($('duration').value)||0)*Number($('durationUnit').value),v=rate?decimalMul(rate,parse(String(sec))):null;
+  $('moneyResultLabel').textContent='เงินที่จะได้รับ';$('moneyResult').textContent=decimalShort(v);$('moneyFull').textContent=full(v);$('extraLabel').textContent='เวลาฟาร์ม';$('extraValue').textContent=secondsText(sec);$('progressDetails').classList.add('hidden');$('moneyFormula').textContent='เงินที่ได้รับ = เงินต่อวินาที × จำนวนวินาที';
+ }else{
+  const cur=parse($('currentMoney').value),target=parse($('target').value),remaining=cur&&target?decimalSub(target,cur):null;
+  const positiveRemaining=remaining&&remaining.c>0n?remaining:{c:0n,s:0};
+  const sec=rate&&rate.c>0n?decimalToNumber(decimalDiv(positiveRemaining,rate)):((positiveRemaining.c===0n)?0:NaN);
+  $('moneyResultLabel').textContent='เวลาที่ต้องใช้เพื่อถึงเป้าหมาย';$('moneyResult').textContent=secondsText(sec);$('moneyFull').textContent=Number.isFinite(sec)?sec.toLocaleString('en-US',{maximumFractionDigits:3})+' วินาที':'กรุณากรอกรายได้ต่อวินาที';$('extraLabel').textContent='เงินเป้าหมาย';$('extraValue').textContent=decimalShort(target);$('progressDetails').classList.remove('hidden');$('remainingLabel').textContent=decimalShort(positiveRemaining);$('progressLabel').textContent=decimalShort(cur)+' / '+decimalShort(target);$('moneyFormula').textContent=`เวลาที่ต้องใช้ = (${decimalShort(target)} − ${decimalShort(cur)}) ÷ ${decimalShort(rate)} ต่อวินาที`;
+ }
+}
 function setMode(m){mode=m;$('modeEarn').classList.toggle('active',m==='earn');$('modeTime').classList.toggle('active',m==='time');$('modeEarn').setAttribute('aria-pressed',m==='earn');$('modeTime').setAttribute('aria-pressed',m==='time');$('earnFields').classList.toggle('hidden',m!=='earn');$('timeFields').classList.toggle('hidden',m!=='time');money()}
 document.querySelectorAll('.aa input').forEach(x=>x.addEventListener('input',aa));$('aaReset').onclick=()=>{$('damage').value=0;$('weakness').value=0;$('resistance').value=0;aa()};['rate','duration','durationUnit','currentMoney','target'].forEach(id=>$(id).addEventListener('input',money));$('durationUnit').addEventListener('change',money);$('modeEarn').onclick=()=>setMode('earn');$('modeTime').onclick=()=>setMode('time');$('moneyReset').onclick=()=>{$('rate').value='0';$('duration').value='0';$('durationUnit').value='1';$('currentMoney').value='0';$('target').value='0';money()};aa();money();
 
 let percentMode='add';
-const percentNumber = value => {
- const cleaned=String(value??'').replace(/,/g,'').trim();
- if(!/^\d+(?:\.\d+)?$/.test(cleaned)) return NaN;
- return Number(cleaned);
-};
-const percentFormat = value => Number.isFinite(value)
- ? value.toLocaleString('en-US',{maximumFractionDigits:6})
- : 'กรุณาตรวจสอบตัวเลขที่กรอก';
-function setPercentMode(next){
- percentMode=next;
- $('percentModeAdd').classList.toggle('active',next==='add');
- $('percentModeReverse').classList.toggle('active',next==='reverse');
- $('percentModeAdd').setAttribute('aria-pressed',String(next==='add'));
- $('percentModeReverse').setAttribute('aria-pressed',String(next==='reverse'));
- $('percentAddFields').classList.toggle('hidden',next!=='add');
- $('percentReverseFields').classList.toggle('hidden',next!=='reverse');
- calculatePercent();
-}
+const percentNumber=value=>{const d=parse(value);return d;};
+function percentFormat(value,hasSuffix){return hasSuffix?decimalShort(value):decimalPlain(value,6)}
 function calculatePercent(){
- const pct=percentNumber(percentMode==='add' ? $('percentValue').value : $('percentReverseValue').value);
- let answer=NaN,delta=NaN,formula='';
+ const pctText=percentMode==='add' ? $('percentValue').value : $('percentReverseValue').value;
+ const pct=parse(pctText);const pctNum=decimalToNumber(pct);let answer=null,delta=null,formula='';
  if(percentMode==='add'){
-   const baseValue=percentNumber($('percentBase').value);
-   answer=Number.isFinite(baseValue)&&Number.isFinite(pct) ? baseValue*(1+pct/100) : NaN;
-   delta=answer-baseValue;
-   $('percentResultLabel').textContent='จำนวนหลังเพิ่มเปอร์เซ็นต์';
-   $('percentDetailLabel').textContent='จำนวนที่เพิ่ม';
-   formula=`ผลลัพธ์ = ${$('percentBase').value||0} × (1 + ${Number.isFinite(pct)?pct:0}% ÷ 100)`;
+  const raw=$('percentBase').value,base=parse(raw),hasSuffix=!!raw.trim().match(/[a-zA-Z]+$/);
+  const factor=pct?decimalAdd({c:100n,s:0},pct):null;
+  answer=base&&factor?decimalDiv(decimalMul(base,factor),{c:100n,s:0}):null;
+  delta=answer&&base?decimalSub(answer,base):null;
+  $('percentResultLabel').textContent='จำนวนหลังเพิ่มเปอร์เซ็นต์';$('percentDetailLabel').textContent='จำนวนที่เพิ่ม';
+  $('percentResult').textContent=percentFormat(answer,hasSuffix);$('percentDetail').textContent=percentFormat(delta,hasSuffix);
+  formula=`ผลลัพธ์ = ${raw||0} × (1 + ${Number.isFinite(pctNum)?pctNum:0}% ÷ 100)`;
  }else{
-   const finalValue=percentNumber($('percentFinal').value);
-   answer=Number.isFinite(finalValue)&&Number.isFinite(pct)&&pct>-100 ? finalValue/(1+pct/100) : NaN;
-   delta=finalValue-answer;
-   $('percentResultLabel').textContent='จำนวนก่อนเพิ่มเปอร์เซ็นต์';
-   $('percentDetailLabel').textContent='จำนวนที่เพิ่มเข้ามา';
-   formula=`จำนวนก่อนเพิ่ม = ${$('percentFinal').value||0} ÷ (1 + ${Number.isFinite(pct)?pct:0}% ÷ 100)`;
+  const raw=$('percentFinal').value,finalValue=parse(raw),hasSuffix=!!raw.trim().match(/[a-zA-Z]+$/);
+  const factor=pct?decimalAdd({c:100n,s:0},pct):null;
+  answer=finalValue&&factor&&factor.c>0n?decimalDiv(decimalMul(finalValue,{c:100n,s:0}),factor):null;
+  delta=answer&&finalValue?decimalSub(finalValue,answer):null;
+  $('percentResultLabel').textContent='จำนวนก่อนเพิ่มเปอร์เซ็นต์';$('percentDetailLabel').textContent='จำนวนที่เพิ่มเข้ามา';
+  $('percentResult').textContent=percentFormat(answer,hasSuffix);$('percentDetail').textContent=percentFormat(delta,hasSuffix);
+  formula=`จำนวนก่อนเพิ่ม = ${raw||0} ÷ (1 + ${Number.isFinite(pctNum)?pctNum:0}% ÷ 100)`;
  }
- $('percentResult').textContent=percentFormat(answer);
- $('percentFull').textContent=Number.isFinite(answer)?'ผลลัพธ์แบบตัวเลขเต็ม':'ตรวจสอบข้อมูล: ใช้ตัวเลขเท่านั้น และโหมดย้อนค่าต้องมากกว่า -100%';
- $('percentDetail').textContent=percentFormat(delta);
- $('percentShown').textContent=Number.isFinite(pct)?pct+'%':'—';
- $('percentFormula').textContent=formula;
+ const valid=!!answer;$('percentFull').textContent=valid?(($('percentResult').textContent||'')+' · คำนวณด้วยความละเอียดสูง'):'ตรวจสอบข้อมูล: ใช้ตัวเลขหรือ Suffix ที่รองรับ และโหมดย้อนค่าต้องมากกว่า -100%';
+ $('percentShown').textContent=Number.isFinite(pctNum)?pctNum+'%':'—';$('percentFormula').textContent=formula;
 }
 ['percentBase','percentValue','percentFinal','percentReverseValue'].forEach(id=>$(id).addEventListener('input',calculatePercent));
-$('percentModeAdd').onclick=()=>setPercentMode('add');
-$('percentModeReverse').onclick=()=>setPercentMode('reverse');
-$('percentReset').onclick=()=>{
- ['percentBase','percentValue','percentFinal','percentReverseValue'].forEach(id=>$(id).value='0');
- setPercentMode('add');
-};
-calculatePercent();
+function setPercentMode(next){percentMode=next;$('percentModeAdd').classList.toggle('active',next==='add');$('percentModeReverse').classList.toggle('active',next==='reverse');$('percentModeAdd').setAttribute('aria-pressed',String(next==='add'));$('percentModeReverse').setAttribute('aria-pressed',String(next==='reverse'));$('percentAddFields').classList.toggle('hidden',next!=='add');$('percentReverseFields').classList.toggle('hidden',next!=='reverse');calculatePercent()}
+$('percentModeAdd').onclick=()=>setPercentMode('add');$('percentModeReverse').onclick=()=>setPercentMode('reverse');$('percentReset').onclick=()=>{['percentBase','percentValue','percentFinal','percentReverseValue'].forEach(id=>$(id).value='0');setPercentMode('add')};calculatePercent();
 
-
-// Desktop workspace window manager. Calculator functions above remain unchanged.
+// Desktop workspace window manager.
 const toolLibrary=document.getElementById('toolLibrary');
 const canvas=document.getElementById('workspaceCanvas');
 const workspace=document.getElementById('workspace');
