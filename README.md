@@ -1,7 +1,7 @@
 # ✦ เครื่องมือของคาหนุว
 
 <p align="center">
-  <strong>n2xxn__ — UNIVERSAL GAME CALCULATOR</strong>
+  <strong>n2xxn__ — Game Tool</strong>
   <br>
   ✧ รวมเครื่องมือคำนวณสำหรับเกมไว้ในที่เดียว ✧
 </p>
